@@ -26,3 +26,7 @@ set -g history-limit 10000                 # boost history
 
 # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
 run '~/.tmux/plugins/tpm/tpm'
+
+# Highlight SSH windows in red and display SSH-<hostname> automatically
+set -gw window-status-current-format '#{?#{==:#{pane_current_command},ssh},#[fg=colour235]#[bg=colour196]#[nobold]#[noitalics]#[nounderscore]#[fg=colour255]#[bg=colour196]#[bold] #I#F  #(/home/chris/.dotfiles/tmux/ssh-window-name.sh #{pane_tty}) #[fg=colour196]#[bg=colour235]#[nobold],#[fg=colour235]#[bg=colour255]#[nobold]#[noitalics]#[nounderscore] #I#F  #W #[fg=colour255]#[bg=colour235]}'
+set -gw window-status-format '#{?#{==:#{pane_current_command},ssh},#[fg=colour196]#[bg=colour235]#[bold]#[noitalics]#[nounderscore]  #I#{?window_flags,#F, }  #(/home/chris/.dotfiles/tmux/ssh-window-name.sh #{pane_tty}) ,#[fg=colour255]#[bg=colour235]#[nobold]#[noitalics]#[nounderscore]  #I#{?window_flags,#F, }  #W }'
