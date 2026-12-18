@@ -55,6 +55,11 @@ if [[ -d ${HOME}/Code/go/bin ]] ; then
 	PATH=${PATH}:${HOME}/Code/go/bin
 fi
 
+if [[ -d ${HOME}/go/bin ]] ; then
+	PATH=${PATH}:${HOME}/go/bin
+fi
+
+
 if [[ -d ${HOME}/.local/bin ]] ; then
 	PATH=${PATH}:${HOME}/.local/bin
 fi
@@ -229,10 +234,10 @@ if [ -f ${HOME}/.cargo/env ]; then
 fi
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f "${HOME}/google-cloud-sdk/path.bash.inc" ]; then 
-	. "${HOME}/google-cloud-sdk/path.bash.inc"
-  PATH=${PATH}:${HOME}/google-cloud-sdk/bin
-fi
+#if [ -f "${HOME}/google-cloud-sdk/path.bash.inc" ]; then 
+#	. "${HOME}/google-cloud-sdk/path.bash.inc"
+#  PATH=${PATH}:${HOME}/google-cloud-sdk/bin
+#fi
 
 # Setup the lua lsg if it exists
 if [ -d "/usr/share/lua-language-server/bin" ]; then 
@@ -242,10 +247,14 @@ fi
 # Neovim
 if [ -f "/opt/nvim-linux64/bin/nvim" ]; then 
   PATH=${PATH}:/opt/nvim-linux64/bin
-		alias ide="NVIM_APPNAME=NvChad neovide"
-	if [ -d ${HOME}/.config/NvChad ]; then
-		alias vim="NVIM_APPNAME=NvChad /opt/nvim-linux64/bin/nvim"
+		alias ide="NVIM_APPNAME=neovim neovide"
+	if [ -d ${HOME}/.config/neovim ]; then
+		alias vim="NVIM_APPNAME=neovim /opt/nvim-linux64/bin/nvim"
 	else
 		alias vim="/opt/nvim-linux64/bin/nvim"
 	fi
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/chris/.local/bin:$PATH"

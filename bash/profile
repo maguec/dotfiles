@@ -4,5 +4,13 @@ else
 	echo "checkout dotfiles"
 fi
 
+# setup xmodmap
+# if [ "X${DISPLAY}" != "X" ] ; then
+#   xmodmap -e 'keycode 118 = grave asciitilde'
+# fi
 
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/chris/.local/bin:$PATH"

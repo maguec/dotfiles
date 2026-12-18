@@ -16,6 +16,11 @@ setw -q -g utf8 on
 
 set -g default-terminal "screen-256color"
 
+## Setup for image viewing
+set -g allow-passthrough on
+set -ga update-environment TERM
+set -ga update-environment TERM_PROGRAM
+
 set -g history-limit 10000                 # boost history
 #set-option -g default-command "/bin/bash -l"
 
